@@ -1,0 +1,49 @@
+{
+  "_comment": "投入指标配置示例 - 投入指标表示科室资源消耗（越小越好）",
+  "available_indicators": {
+    "beds": {
+      "description": "开放床位数",
+      "unit": "床",
+      "data_column": "开放床位数",
+      "typical_range": [20, 200]
+    },
+    "doctors": {
+      "description": "医生人数",
+      "unit": "人",
+      "data_column": "医生人数",
+      "typical_range": [5, 50]
+    },
+    "nurses": {
+      "description": "护士人数",
+      "unit": "人",
+      "data_column": "护士人数",
+      "typical_range": [10, 100]
+    },
+    "equipment_value": {
+      "description": "设备资产原值",
+      "unit": "万元",
+      "data_column": "设备资产原值_万元",
+      "typical_range": [100, 2000]
+    },
+    "floor_area": {
+      "description": "建筑面积",
+      "unit": "平方米",
+      "data_column": "建筑面积_平方米",
+      "typical_range": [500, 5000]
+    }
+  },
+  "example_configs": {
+    "minimal": {
+      "description": "最简配置（仅人力和床位）",
+      "indicators": ["beds", "doctors"]
+    },
+    "standard": {
+      "description": "标准配置（人力+设备）",
+      "indicators": ["beds", "doctors", "nurses", "equipment_value"]
+    },
+    "full": {
+      "description": "完整配置（包含面积）",
+      "indicators": ["beds", "doctors", "nurses", "equipment_value", "floor_area"]
+    }
+  }
+}

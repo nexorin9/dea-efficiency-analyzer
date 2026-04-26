@@ -1,0 +1,58 @@
+{
+  "_comment": "数据预处理配置示例",
+  "description": "配置异常值检测、截尾和缺失值填补策略",
+  "quantile_clipping": {
+    "enabled": true,
+    "lower_quantile": 0.05,
+    "upper_quantile": 0.95,
+    "description": "对超出5%-95%分位数范围的值进行截尾处理"
+  },
+  "zscore_outlier_detection": {
+    "enabled": true,
+    "threshold": 3.0,
+    "description": "Z-score > 3.0 的数据点视为异常值"
+  },
+  "missing_value_imputation": {
+    "enabled": true,
+    "strategy": "mean",
+    "available_strategies": {
+      "mean": {
+        "description": "均值填补",
+        "suitable_for": "近似正态分布的数据"
+      },
+      "median": {
+        "description": "中位数填补",
+        "suitable_for": "存在极端值的数据"
+      },
+      "zero": {
+        "description": "零值填补",
+        "suitable_for": "缺失代表实际为零的情况"
+      }
+    }
+  },
+  "reporting": {
+    "mark_outliers": false,
+    "show_clipping_details": true,
+    "show_imputation_details": true
+  },
+  "presets": {
+    "conservative": {
+      "description": "保守配置 - 轻度预处理",
+      "lower_quantile": 0.02,
+      "upper_quantile": 0.98,
+      "zscore_threshold": 4.0
+    },
+    "balanced": {
+      "description": "平衡配置 - 标准预处理",
+      "lower_quantile": 0.05,
+      "upper_quantile": 0.95,
+      "zscore_threshold": 3.0
+    },
+    "aggressive": {
+      "description": "激进配置 - 深度预处理",
+      "lower_quantile": 0.1,
+      "upper_quantile": 0.9,
+      "zscore_threshold": 2.5
+    }
+  }
+}

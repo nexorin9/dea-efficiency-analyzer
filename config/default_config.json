@@ -1,0 +1,29 @@
+{
+  "version": "1.0.0",
+  "name": "科室资源配置效率DEA分析默认配置",
+  "description": "DEA CCR模型分析默认配置，适用于大多数医院科室效率评估场景",
+  "input_indicators": [
+    "beds",
+    "doctors",
+    "nurses"
+  ],
+  "output_indicators": [
+    "discharges",
+    "surgeries"
+  ],
+  "efficiency_thresholds": {
+    "high": 0.8,
+    "medium": 0.6
+  },
+  "preprocessing": {
+    "enabled": false,
+    "lower_quantile": 0.05,
+    "upper_quantile": 0.95,
+    "zscore_threshold": 3.0,
+    "imputation_strategy": "mean"
+  },
+  "ranking": {
+    "sort_order": "descending",
+    "show_efficiency_frontier": true
+  }
+}

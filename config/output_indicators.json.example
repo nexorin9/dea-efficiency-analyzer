@@ -1,0 +1,55 @@
+{
+  "_comment": "产出指标配置示例 - 产出指标表示科室业务产出（越大越好）",
+  "available_indicators": {
+    "discharges": {
+      "description": "出院人次",
+      "unit": "人次",
+      "data_column": "出院人次",
+      "typical_range": [500, 10000],
+      "optimal_direction": "higher"
+    },
+    "surgeries": {
+      "description": "手术量",
+      "unit": "台次",
+      "data_column": "手术量",
+      "typical_range": [100, 3000],
+      "optimal_direction": "higher"
+    },
+    "avg_length_of_stay": {
+      "description": "平均住院日",
+      "unit": "天",
+      "data_column": "平均住院日_天",
+      "typical_range": [3, 15],
+      "optimal_direction": "lower",
+      "_note": "平均住院日越短越好，属于逆向指标"
+    },
+    "bed_turnover": {
+      "description": "床位周转次数",
+      "unit": "次",
+      "data_column": "床位周转次数",
+      "typical_range": [20, 100],
+      "optimal_direction": "higher"
+    },
+    "cure_rate": {
+      "description": "治愈好转率",
+      "unit": "%",
+      "data_column": "治愈好转率_百分号",
+      "typical_range": [80, 99],
+      "optimal_direction": "higher"
+    }
+  },
+  "example_configs": {
+    "clinical_output": {
+      "description": "临床产出配置（人次+手术）",
+      "indicators": ["discharges", "surgeries"]
+    },
+    "efficiency_focused": {
+      "description": "效率导向配置（含周转次数）",
+      "indicators": ["discharges", "bed_turnover", "cure_rate"]
+    },
+    "comprehensive": {
+      "description": "综合评价配置（所有产出指标）",
+      "indicators": ["discharges", "surgeries", "avg_length_of_stay", "bed_turnover", "cure_rate"]
+    }
+  }
+}
